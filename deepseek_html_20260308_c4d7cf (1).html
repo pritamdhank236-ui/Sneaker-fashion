@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNEAKR · fresh kicks</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    /* modern scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eaeef2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b43f3f;
+      border-radius: 20px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #2a2a42, #12121c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo span {
+      background: linear-gradient(145deg, #f97373, #c53a3a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e1e2f;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 5px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #c53a3a;
+      color: #c53a3a;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 25px;
+      font-size: 1.4rem;
+      color: #2a2a42;
+    }
+    .nav-icons i {
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-icons i:hover {
+      color: #c53a3a;
+      transform: scale(1.05);
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      margin: 40px 0 60px;
+    }
+    .hero-content {
+      flex: 1 1 300px;
+    }
+    .hero-content .badge {
+      background: #ffece5;
+      color: #c53a3a;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 20px;
+      border: 1px solid #ffcec0;
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      background: linear-gradient(145deg, #1e1e2f, #363656);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-content h1 i {
+      color: #c53a3a;
+      font-style: normal;
+      background: linear-gradient(145deg, #c53a3a, #f97373);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4a4a62;
+      margin: 25px 0 30px;
+      max-width: 500px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #c53a3a;
+      border: none;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 12px 25px -10px #c53a3a;
+      transition: all 0.25s;
+      border: 1px solid #c53a3a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: #a52e2e;
+      box-shadow: 0 18px 30px -8px #b43f3f;
+      transform: translateY(-3px);
+      border-color: #a52e2e;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1e1e2f;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1e1e2f;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover {
+      background: #1e1e2f;
+      color: white;
+      border-color: #1e1e2f;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      background: linear-gradient(145deg, #f0d9d1, #ffffff);
+      border-radius: 60px 60px 60px 200px;
+      padding: 30px 30px 0 30px;
+      box-shadow: 30px 30px 50px -20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      filter: drop-shadow(0 20px 15px rgba(0,0,0,0.2));
+      transform: rotate(-2deg);
+    }
+
+    /* brand strip */
+    .brand-strip {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 70px 0;
+      background: #ffffffd3;
+      backdrop-filter: blur(6px);
+      padding: 20px 30px;
+      border-radius: 100px;
+      box-shadow: 0 8px 30px -10px #c7c7d4;
+    }
+    .brand-strip h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      opacity: 0.5;
+      color: #29293f;
+      letter-spacing: -0.5px;
+      transition: 0.2s;
+    }
+    .brand-strip h3:hover {
+      opacity: 1;
+      color: #c53a3a;
+    }
+
+    /* featured section */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin: 60px 0 30px;
+    }
+    .section-title h2 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .section-title a {
+      color: #c53a3a;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid #c53a3a;
+      padding-bottom: 4px;
+    }
+
+    .sneaker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      margin: 40px 0;
+    }
+
+    .sneaker-card {
+      background: white;
+      border-radius: 40px;
+      padding: 25px 20px 20px;
+      box-shadow: 0 20px 35px -12px #b3b3c9;
+      transition: transform 0.25s, box-shadow 0.35s;
+      cursor: pointer;
+      border: 1px solid #ffffff80;
+      backdrop-filter: blur(2px);
+    }
+    .sneaker-card:hover {
+      transform: translateY(-15px) scale(1.01);
+      box-shadow: 0 35px 50px -18px #9c9cb6;
+    }
+    .card-image {
+      background: #f6f2f0;
+      border-radius: 30px;
+      padding: 35px 15px 15px;
+      text-align: center;
+      margin-bottom: 20px;
+      transition: 0.2s;
+    }
+    .card-image img {
+      max-width: 100%;
+      height: 160px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 10px #453f3f33);
+      transition: 0.2s;
+    }
+    .sneaker-card:hover .card-image img {
+      transform: scale(1.05) rotate(1deg);
+    }
+    .card-category {
+      color: #c53a3a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .card-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 10px 0 8px;
+    }
+    .card-price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      border-top: 2px dashed #ddddee;
+      padding-top: 18px;
+    }
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1e1e2f;
+    }
+    .price small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #73738c;
+    }
+    .add-cart {
+      background: #1e1e2f;
+      border: none;
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-cart:hover {
+      background: #c53a3a;
+      transform: scale(1.1);
+    }
+
+    /* collection banner */
+    .collection-banner {
+      background: linear-gradient(130deg, #23233a, #13131f);
+      border-radius: 70px;
+      padding: 55px 50px;
+      margin: 80px 0;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 30px 35px -20px #1e1e2f;
+    }
+    .banner-text h3 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .banner-text p {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      max-width: 400px;
+      margin-top: 10px;
+    }
+    .banner-btn {
+      background: #c53a3a;
+      border: none;
+      padding: 18px 45px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.25s;
+      border: 1px solid #ff6f6f;
+    }
+    .banner-btn:hover {
+      background: #a12828;
+      gap: 20px;
+      padding-right: 55px;
+    }
+
+    /* footer */
+    footer {
+      background: #181828;
+      color: #e6e6f0;
+      padding: 60px 0 30px;
+      border-radius: 60px 60px 0 0;
+      margin-top: 80px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .footer-col h4 {
+      color: white;
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 14px;
+      opacity: 0.8;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .footer-col ul li:hover {
+      opacity: 1;
+      color: #f97373;
+      transform: translateX(5px);
+    }
+    .newsletter {
+      display: flex;
+      border-radius: 60px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .newsletter input {
+      flex: 1;
+      border: none;
+      padding: 15px 20px;
+      font-size: 1rem;
+      background: #2f2f47;
+      color: white;
+      outline: none;
+    }
+    .newsletter button {
+      background: #c53a3a;
+      border: none;
+      padding: 0 25px;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .newsletter button:hover {
+      background: #f05a5a;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid #2f2f4a;
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+
+    /* quick responsive */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+      .collection-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- header -->
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">SNEAK<span>R</span> ·</div>
+      <div class="nav-links">
+        <a href="#">New</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Kids</a>
+        <a href="#">Sale</a>
+      </div>
+      <div class="nav-icons">
+        <i class="fas fa-search"></i>
+        <i class="far fa-heart"></i>
+        <i class="fas fa-shopping-bag"></i>
+        <i class="far fa-user"></i>
+      </div>
+    </nav>
+  </div>
+
+  <!-- hero -->
+  <div class="container">
+    <div class="hero">
+      <div class="hero-content">
+        <span class="badge"><i class="fas fa-fire"></i>  just dropped: nitro pulse</span>
+        <h1>YOUR <i>KICK</i> GAME <br>NEVER LOOKED <i>FRESHER</i></h1>
+        <p>Limited‑edition colourways, exclusive collaborations & next‑gen comfort. step into the new era of sneakers.</p>
+        <div class="cta-buttons">
+          <button class="btn-primary"><i class="fas fa-bolt"></i> shop now</button>
+          <button class="btn-outline"><i class="fas fa-play"></i> lookbook</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- simple svg-like sneaker silhouette (fontawesome + character) -->
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='%2326263f' d='M80 190 L300 190 L330 140 Q350 100 320 80 Q280 60 250 80 L160 100 Q120 110 100 140 Z'/%3E%3Cpath fill='%23b43f3f' d='M300 190 L350 200 L370 170 L330 140 Z'/%3E%3Ccircle fill='%23f0f0f0' cx='150' cy='150' r='12'/%3E%3Ccircle fill='%23f0f0f0' cx='220' cy='130' r='12'/%3E%3Cpath fill='%23444' d='M100 210 L310 210 L290 240 L120 240 Z' opacity='0.6'/%3E%3C/svg%3E"
+             alt="hero sneaker silhouette">
+      </div>
+    </div>
+  </div>
+
+  <!-- brand strip -->
+  <div class="container">
+    <div class="brand-strip">
+      <h3>NIKE</h3>
+      <h3>ADIDAS</h3>
+      <h3>NEW BALANCE</h3>
+      <h3>ASICS</h3>
+      <h3>JORDAN</h3>
+    </div>
+  </div>
+
+  <!-- featured kicks -->
+  <div class="container">
+    <div class="section-title">
+      <h2>🔥 just dropped</h2>
+      <a href="#">view all <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="sneaker-grid" id="sneaker-grid">
+      <!-- cards will be dynamically injected via js, but we write base ones as fallback and js updates -->
+    </div>
+  </div>
+
+  <!-- mid banner -->
+  <div class="container">
+    <div class="collection-banner">
+      <div class="banner-text">
+        <h3>future classics</h3>
+        <p>pre‑order the reimagined AE‑1 mid “phantom” – only 500 pairs.</p>
+      </div>
+      <button class="banner-btn">secure yours <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>SNEAKR</h4>
+          <ul>
+            <li>about us</li>
+            <li>stores</li>
+            <li>collaborations</li>
+            <li>sustainability</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>help</h4>
+          <ul>
+            <li>shipping & returns</li>
+            <li>size guide</li>
+            <li>track order</li>
+            <li>FAQ</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>social</h4>
+          <ul>
+            <li>instagram</li>
+            <li>tiktok</li>
+            <li>twitter</li>
+            <li>youtube</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>newsletter</h4>
+          <p style="opacity:0.8; margin-bottom:15px;">10% off your first pair</p>
+          <div class="newsletter">
+            <input type="email" placeholder="your@email.com">
+            <button><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 SNEAKR — the freshest heat since day one.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // sneaker data array — makes it easy to update
+      const sneakers = [
+        {
+          category: "lifestyle",
+          name: "NITRO PHANTOM",
+          fullName: "Nitro Phantom",
+          price: "189",
+          oldPrice: "210",
+          image: `<svg width="180" height="140" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 70 L150 70 L170 30 Q150 10 120 20 L60 30 Q35 35 25 55 Z" fill="#24243c"/><circle cx="70" cy="55" r="8" fill="#ddd"/><circle cx="120" cy="45" r="8" fill="#ddd"/><path d="M30 85 L150 85 L135 105 L45 105 Z" fill="#32324e"/><path d="M150 70 L162 80 L170 62 L155 45" fill="#b43f3f"/></svg>`
+        },
+        {
+          category: "running",
+          name: "AIR MAX ZERO",
+          fullName: "Air Max Zero",
+          price: "149",
+          oldPrice: null,
+          image: `<svg width="180" height="140" viewBox="0 0 180 120"><path d="M40 68 L155 68 L175 40 Q152 20 125 32 L65 40 Q45 45 35 58Z" fill="#38385a"/><circle cx="78" cy="55" r="8" fill="#ccc"/><circle cx="128" cy="48" r="8" fill="#ccc"/><path d="M42 86 L155 86 L140 110 L58 110 Z" fill="#4a4a70"/><ellipse cx="168" cy="62" rx="12" ry="8" fill="#b43f3f"/></svg>`
+        },
+        {
+          category: "collab",
+          name: "AE1 MID",
+          fullName: "AE1 MID phantom",
+          price: "229",
+          oldPrice: "280",
+          image: `<svg width="180" height="140" viewBox="0 0 180 120"><path d="M28 64 L150 64 L172 35 Q142 12 110 25 L45 32 Q20 40 20 58Z" fill="#26263b"/><circle cx="60" cy="50" r="7" fill="#bbb"/><circle cx="115" cy="45" r="7" fill="#bbb"/><path d="M25 80 L148 80 L130 108 L42 108 Z" fill="#3e3e60"/><rect x="152" y="48" width="18" height="18" fill="#c53a3a" transform="rotate(10 160 55)"/></svg>`
+        },
+        {
+          category: "lifestyle",
+          name: "CLUB C 85",
+          fullName: "Club C 85 vintage",
+          price: "99",
+          oldPrice: null,
+          image: `<svg width="180" height="140" viewBox="0 0 180 120"><path d="M42 72 L158 72 L172 48 Q152 28 123 38 L70 44 Q46 50 36 64Z" fill="#2d2d45"/><circle cx="85" cy="59" r="8" fill="#e0e0e0"/><circle cx="135" cy="55" r="8" fill="#e0e0e0"/><path d="M45 88 L160 88 L142 112 L62 112 Z" fill="#45456b"/><polygon points="160,64 175,72 177,56 165,50" fill="#c53a3a"/></svg>`
+        }
+      ];
+
+      const grid = document.getElementById('sneaker-grid');
+      if (grid) {
+        grid.innerHTML = ''; // clear any placeholder
+        sneakers.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'sneaker-card';
+
+          const oldPriceHtml = s.oldPrice ? `<small><del>$${s.oldPrice}</del></small>` : '';
+
+          card.innerHTML = `
+            <div class="card-image">
+              ${s.image}
+            </div>
+            <div class="card-category">${s.category}</div>
+            <div class="card-title">${s.name}</div>
+            <div class="card-price">
+              <span class="price">$${s.price} ${oldPriceHtml}</span>
+              <div class="add-cart"><i class="fas fa-plus"></i></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // make add-to-cart buttons interactive (simple demo)
+      document.querySelectorAll('.add-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          alert('🛒 added to bag! (demo)');
+        });
+      });
+
+      // cta buttons (demo)
+      document.querySelectorAll('.btn-primary, .banner-btn, .btn-outline').forEach(btn => {
+        btn.addEventListener('click', () => {
+          alert('✨ thanks for checking — sneaker culture never stops.');
+        });
+      });
+
+      // newsletter simulation
+      const newsBtn = document.querySelector('.newsletter button');
+      if (newsBtn) {
+        newsBtn.addEventListener('click', () => {
+          const input = document.querySelector('.newsletter input');
+          if (input.value.trim() !== '') {
+            alert(`📬 thanks for subscribing, ${input.value.split('@')[0]}!`);
+            input.value = '';
+          } else {
+            alert('please enter an email address :)');
+          }
+        });
+      }
+
+      // nav icons dummy feedback
+      document.querySelectorAll('.nav-icons i').subscribe = function(cb){}; // avoid if not, but simple:
+      document.querySelectorAll('.nav-icons i').forEach(icon => {
+        icon.addEventListener('click', () => {
+          alert('🔍 navigation demo — thanks for stopping by!');
+        });
+      });
+    })();
+  </script>
+  <!-- subtle extra: style for the add-cart to use pointer -->
+  <style>
+    .add-cart { cursor: pointer; }
+    .brand-strip h3, .footer-col li, .nav-icons i, .nav-links a { cursor: pointer; }
+  </style>
+</body>
+</html>
